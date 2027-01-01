@@ -1,13 +1,19 @@
-== (a) exact many-body diagonalization, L = 8, N = 4 ==
-   m=1  Schmidt rank=  2  (2^m=  2)  -sum p log p = 0.693147
-   m=2  Schmidt rank=  4  (2^m=  4)  -sum p log p = 0.501866
-   m=3  Schmidt rank=  8  (2^m=  8)  -sum p log p = 0.733991
-   m=4  Schmidt rank= 16  (2^m= 16)  -sum p log p = 0.569748
-== (b) Gaussian correlation matrix, L = 12, N = 6 ==
-   m=1  S=0.693147  ln(chi)=m ln2=0.693147  S <= ln chi: True
-   m=2  S=0.519867  ln(chi)=m ln2=1.386294  S <= ln chi: True
-   m=3  S=0.745596  ln(chi)=m ln2=2.079442  S <= ln chi: True
-   m=4  S=0.628316  ln(chi)=m ln2=2.772589  S <= ln chi: True
-   m=5  S=0.771903  ln(chi)=m ln2=3.465736  S <= ln chi: True
-   m=6  S=0.655976  ln(chi)=m ln2=4.158883  S <= ln chi: True
+== (a) exact diagonalization, L = 8, N = 4: Schmidt ranks ==
+   m=1  rank=  2  = 2^m=  2  (full Fock dimension of m modes: trivial)
+   m=2  rank=  4  = 2^m=  4  (full Fock dimension of m modes: trivial)
+   m=3  rank=  8  = 2^m=  8  (full Fock dimension of m modes: trivial)
+   m=4  rank= 16  = 2^m= 16  (full Fock dimension of m modes: trivial)
+
+== (b) one-dimensional chain L = 12: entropy and exp(S) ==
+   m= 2  S= 0.5199  exp(S)=    1.68
+   m= 4  S= 0.6283  exp(S)=    1.87
+   m= 6  S= 0.6560  exp(S)=    1.93
+   exp(S) stays of order one in one dimension
+
+== (c) ordering comparison, one fixed state (2D lattice 12x12, half filling) ==
+   ordering with A next to B: cuts ['S= 1.6500', 'S= 3.2547']
+   ordering with A separated from B: cuts ['S= 1.6500', 'S= 3.5716', 'S= 5.1096']
+   entropy across the cut that isolates A: 1.6500 (adjacent) / 1.6500 (separated)
+   target/non-target boundaries that isolate A u B: 1 (adjacent) / 3 (separated)
+   per-cut cost is invariant under the ordering; adjacency saves cuts, not bond dimension per cut
 SELF-CONSISTENT exit0
