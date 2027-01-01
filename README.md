@@ -12,7 +12,8 @@ This repository contains only the Lean formalization skeleton for the paper abov
 
 - `Coupling.lean` — the Lean skeleton, with every declaration classified (see below).
 - `verify/verify_chsh.py` — symbolic CHSH computation: singlet value 2*sqrt(2), product-state bound 2, invariance under local unitaries with co-transformed settings.
-- `verify/verify_free_fermion.py` — lattice regularization: exact many-body diagonalization of the free-fermion chain gives the Schmidt rank across a cut, and the Gaussian correlation-matrix method gives the entanglement entropy.
+- `verify/verify_free_fermion.py` — the one-dimensional checks: exact many-body diagonalization (the Schmidt rank there is the full Fock dimension of the smaller side, so it is *not* used as a cost measure), the entanglement entropy of contiguous blocks, and the ordering comparison for one fixed state (the entropy across the cut that isolates a region is the same in both orderings; the number of target/non-target boundaries is 1 when the two regions are adjacent and 3 when they are separated).
+- `verify/verify_free_fermion_2d.py` — the two-dimensional witness: a 12x12 half-filled free-fermion lattice, whose region entropies give the entropy-based bond-dimension bound exp(S) = 5.21, 52.36, 624.13, 4797.25 for boundary lengths 8, 16, 24, 32, together with the one-dimensional values for contrast.
 - `verify/verify_coupling.py` — the distance-relativity check (10^6 versus 1 with the CHSH value unchanged).
 - `verify/*.out` — the captured outputs of the three scripts, as deposited.
 - `lean-toolchain` — the pinned toolchain (Lean 4.36.0).
@@ -27,13 +28,13 @@ Run the verification from the repository root:
 
 Every declaration in `Coupling.lean` falls into exactly one of three classes.
 
-**Machine-checked (Lean, exit code 0).** The dimension arithmetic: `dim_cart_add`, `dim_tensor_mul`, `dim_pow`, `tensor_one`, `clarification`; and `distance_relative : (10^6 : Nat) ≠ 1`, the numerical statement of Theorem 1 that the two embeddings assign different distances.
+**Machine-checked (Lean, exit code 0).** The dimension arithmetic: `dim_cart_add`, `dim_tensor_mul`, `dim_pow`, `tensor_one`, `clarification`; and `distance_relative : (10^6 : Nat) ≠ 1`, the numerical statement of Theorem 1 that the two embeddings assign different distances. The combinatorial core of the cost argument is machine-checked as well: `boundary_count_mono` and `two_le_boundary` (the boundary count is monotone in the bond dimension), `exp_dominates_linear` (`L + 1 ≤ 2^L`), `relabel_length_invariant` (a relabelling does not change the size of a region), and the two ordering counts `isolate_adjacent` (1) and `isolate_separated` (3).
 
-**Placeholders (not proved).** The analytic steps of the paper — Lemma 1 (ii) the one-dimensional reduction with bond dimension equal to the Schmidt rank, Lemma 2 the bond-dimension lower bound chi >= exp(S), Lemma 3 the exact Schmidt rank 2^m of the free-fermion chain, and Theorem 2 the CHSH invariance under a relabelling with co-transformed settings — are declared as `placeholder_*` with `True` statements and gap notes. **No continuum claim of the paper is represented here as a machine proof.** Mathlib is not available for this project.
+**Placeholders (not proved).** The analytic steps of the paper — Lemma 1 (ii) the one-dimensional reduction with bond dimension equal to the Schmidt rank, Lemma 2 the entropy-based bound chi >= exp(S), Lemma 3 the two-dimensional area-law witness, Theorem 2 the CHSH invariance under a relabelling with co-transformed settings, and Proposition 1 the cost of the adjacent description — are declared as `placeholder_*` with `True` statements and gap notes. **No continuum claim of the paper is represented here as a machine proof.** Mathlib is not available for this project.
 
 **Cited physical inputs and labelled conjectures (axioms, not proofs).** `reeh_schlieder`, `cluster_decomposition`, `area_law`, `mps_representation`, `no_signaling`, `harvesting_bound`, `tomita_takesaki`, `composite_modular`, `emergent_metric` (Postulate 1), `ontological_duality` (Conjecture 2), `covariance_cosmology` (Conjecture 3), `conjecture1_connectivity` (Conjecture 1, conditional on Postulate 1).
 
-The symbolic and numerical results of the paper are checked by the scripts in `verify/`, whose outputs are deposited with them: the CHSH values, the invariance under local unitaries, the distance assignment of the two embeddings, the exact Schmidt rank 2^m of the free-fermion chain and the entropy bound S <= m ln 2.
+The symbolic and numerical results of the paper are checked by the scripts in `verify/`, whose outputs are deposited with them: the CHSH values, the invariance under local unitaries, the distance assignment of the two embeddings, the two-dimensional area-law witness with its entropy-based bond-dimension bound, and the ordering comparison that separates the per-cut cost (invariant) from the number of cuts (which adjacency reduces).
 
 ## Relation to OpenAI's openai/math releases (checked 2027-01-01)
 
