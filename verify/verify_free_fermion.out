@@ -1,0 +1,13 @@
+== (a) exact many-body diagonalization, L = 8, N = 4 ==
+   m=1  Schmidt rank=  2  (2^m=  2)  -sum p log p = 0.693147
+   m=2  Schmidt rank=  4  (2^m=  4)  -sum p log p = 0.501866
+   m=3  Schmidt rank=  8  (2^m=  8)  -sum p log p = 0.733991
+   m=4  Schmidt rank= 16  (2^m= 16)  -sum p log p = 0.569748
+== (b) Gaussian correlation matrix, L = 12, N = 6 ==
+   m=1  S=0.693147  ln(chi)=m ln2=0.693147  S <= ln chi: True
+   m=2  S=0.519867  ln(chi)=m ln2=1.386294  S <= ln chi: True
+   m=3  S=0.745596  ln(chi)=m ln2=2.079442  S <= ln chi: True
+   m=4  S=0.628316  ln(chi)=m ln2=2.772589  S <= ln chi: True
+   m=5  S=0.771903  ln(chi)=m ln2=3.465736  S <= ln chi: True
+   m=6  S=0.655976  ln(chi)=m ln2=4.158883  S <= ln chi: True
+SELF-CONSISTENT exit0
