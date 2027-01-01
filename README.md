@@ -8,13 +8,32 @@ Author: Yue Zheng (Civil Aviation University of China, Tianjin, China; ORCID 000
 
 This repository contains only the Lean formalization skeleton for the paper above; the manuscript itself is not included.
 
+## Repository layout
+
+- `Coupling.lean` — the Lean skeleton, with every declaration classified (see below).
+- `verify/verify_chsh.py` — symbolic CHSH computation: singlet value 2*sqrt(2), product-state bound 2, invariance under local unitaries with co-transformed settings.
+- `verify/verify_free_fermion.py` — lattice regularization: exact many-body diagonalization of the free-fermion chain gives the Schmidt rank across a cut, and the Gaussian correlation-matrix method gives the entanglement entropy.
+- `verify/verify_coupling.py` — the distance-relativity check (10^6 versus 1 with the CHSH value unchanged).
+- `verify/*.out` — the captured outputs of the three scripts, as deposited.
+- `lean-toolchain` — the pinned toolchain (Lean 4.36.0).
+
+Run the verification from the repository root:
+
+    python verify/verify_chsh.py
+    python verify/verify_free_fermion.py
+    python verify/verify_coupling.py
+
 ## Status disclosure
 
-A (machine-proved nat skeleton): dimension definitions, distance relativity. B (sorry): singlet/product CHSH, local-unitary invariance, Lemma 0 reduction, Lemma 3 bond-dimension bound (chi >= e^S). C (axiom): Reeh-Schlieder, cluster, area law, MPS, no-signaling, harvesting, Tomita-Takesaki. D (axiom, labelled conjecture): ontological duality, covariance, emergent metric, and Conjecture 4 (the former Corollary 4, relabelled because it is conditional on Postulate 1).
+Every declaration in `Coupling.lean` falls into exactly one of three classes.
 
-- A class: self-contained Lean-core proofs (nat / definitional skeleton), machine-checked.
-- B class: `sorry` placeholders with explicit gap notes; not machine-proved.
-- C / D class: `axiom` declarations for cited physical inputs and labelled conjectures; not proofs.
+**Machine-checked (Lean, exit code 0).** The dimension arithmetic: `dim_cart_add`, `dim_tensor_mul`, `dim_pow`, `tensor_one`, `clarification`; and `distance_relative : (10^6 : Nat) ≠ 1`, the numerical statement of Theorem 1 that the two embeddings assign different distances.
+
+**Placeholders (not proved).** The analytic steps of the paper — Lemma 1 (ii) the one-dimensional reduction with bond dimension equal to the Schmidt rank, Lemma 2 the bond-dimension lower bound chi >= exp(S), Lemma 3 the exact Schmidt rank 2^m of the free-fermion chain, and Theorem 2 the CHSH invariance under a relabelling with co-transformed settings — are declared as `placeholder_*` with `True` statements and gap notes. **No continuum claim of the paper is represented here as a machine proof.** Mathlib is not available for this project.
+
+**Cited physical inputs and labelled conjectures (axioms, not proofs).** `reeh_schlieder`, `cluster_decomposition`, `area_law`, `mps_representation`, `no_signaling`, `harvesting_bound`, `tomita_takesaki`, `composite_modular`, `emergent_metric` (Postulate 1), `ontological_duality` (Conjecture 2), `covariance_cosmology` (Conjecture 3), `conjecture1_connectivity` (Conjecture 1, conditional on Postulate 1).
+
+The symbolic and numerical results of the paper are checked by the scripts in `verify/`, whose outputs are deposited with them: the CHSH values, the invariance under local unitaries, the distance assignment of the two embeddings, the exact Schmidt rank 2^m of the free-fermion chain and the entropy bound S <= m ln 2.
 
 ## Relation to OpenAI's openai/math releases (checked 2027-01-01)
 
@@ -24,13 +43,12 @@ No declaration in this repository is a consequence of those results, and none of
 
 ### Items checked against this repository
 
-- Family 265, "Area laws and tensor networks for two-dimensional gapped systems" (2026-09-24): an area law and a PEPS bond-dimension bound, with, as of 2027-01-01, no Lean formalization listed in OpenAI's `lean/docs` catalogue (no `265.md`), so `axiom area_law` remains class C.
-- Family 260, "Spacetime Penrose inequalities" (Lean-formalized): sharp enclosing-area and ADM-mass inequalities for asymptotically flat and AdS initial data. These constrain geometric quantities that this file reaches only through the area law and the emergent-metric hypothesis; they establish neither the one-dimensional coupling claim nor Conjecture 4, and are not used as inputs here.
-- Family 390, "Failure of weak and strong cosmic censorship in vacuum" (2026-12-30, Lean-formalized): the no-go for vacuum infinite-distance entanglement in the manuscript rests on Reeh-Schlieder, cluster decomposition and the area law, not on the hiding of singularities or on global hyperbolicity, so no declaration in this file is affected. Conjecture 4 remains a labelled conjecture conditional on Postulate 1, as recorded above.
+- Family 265, "Area laws and tensor networks for two-dimensional gapped systems" (2026-09-24): an area law and a PEPS bond-dimension bound, with, as of 2027-01-01, no Lean formalization listed in OpenAI's `lean/docs` catalogue (no `265.md`), so `axiom area_law` remains class C and is not upgraded to a machine-checked input.
+- Family 260, "Spacetime Penrose inequalities" (Lean-formalized): sharp enclosing-area and ADM-mass inequalities for asymptotically flat and AdS initial data. These constrain geometric quantities that this repository reaches only through the area law and the emergent-metric postulate; they establish neither the one-dimensional coupling claim nor Conjecture 1, and are not used as inputs here.
+- Family 390, "Failure of weak and strong cosmic censorship in vacuum" (2026-12-30, Lean-formalized): the no-go for vacuum infinite-distance entanglement rests on Reeh-Schlieder, cluster decomposition and the area law, not on the hiding of singularities or on global hyperbolicity, so no declaration in this repository is affected.
 
 ## Build
 
 Toolchain: Lean 4.36.0 (see `lean-toolchain`). No Mathlib required for the skeleton.
 
     lean Coupling.lean
-
