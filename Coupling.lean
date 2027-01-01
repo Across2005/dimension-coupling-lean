@@ -3,7 +3,7 @@
 -- Class disclosure: A (machine-proved nat skeleton): dimension definitions, distance relativity. B (sorry): singlet/product CHSH, local-unitary invariance, Lemma 0 reduction, Lemma 3 bond-dimension bound. C (axiom): Reeh-Schlieder, cluster, area law, MPS, no-signaling, harvesting, Tomita-Takesaki. D (axiom, labelled conjecture): ontological duality, covariance, emergent metric, Conjecture 4 (former Corollary 4, conditional on Postulate 1).
 -- A = machine-proved (Lean core, nat skeleton); B = sorry with gap notes (NOT proved); C/D = axiom (NOT proved).
 -- Compiled with lean-4.36.0. Updated 2027-01-01 (v16/v17 lemmas). Manuscript text is NOT included in this repository.
--- Relation to OpenAI openai/math releases: see README.md (checked 2027-01-01). No declaration here depends on or imports those results; the area law stays class C because, as of 2027-01-01, no Lean formalization for the corresponding OpenAI area-law family is listed in that catalogue.
+-- Relation to OpenAI openai/math releases: see README.md (checked 2027-01-01). No declaration here depends on or imports those results; the area law stays class C because, as of 2027-01-01, no Lean formalization for the corresponding OpenAI area-law family is listed in OpenAI's `lean/docs` catalogue.
 def dim (n : Nat) : Nat := n
 theorem dim_cart_add (n m : Nat) : dim (n + m) = dim n + dim m := rfl
 theorem dim_tensor_mul (a b : Nat) : dim (a * b) = dim a * dim b := rfl
