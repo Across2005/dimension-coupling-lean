@@ -1,0 +1,4 @@
+CHSH_singlet= 2.8284271247461903 after_local_unitary= 2.8284271247461903
+bond_distance N-D= 1000000 1-D= 1 (different) while CHSH unchanged= 2.8284271247461903
+product_CHSH= 1.4142135623730951
+ALL CHECKS PASSED
