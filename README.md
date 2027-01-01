@@ -10,7 +10,7 @@ This repository contains only the Lean formalization skeleton for the paper abov
 
 ## Status disclosure
 
-A (machine-proved nat skeleton): dimension definitions, distance relativity. B (sorry): singlet/product CHSH, local-unitary invariance. C (axiom): Reeh-Schlieder, cluster, area law, MPS, no-signaling, harvesting, connectivity, Tomita-Takesaki. D (axiom, labelled conjecture): ontological duality, covariance, emergent metric.
+A (machine-proved nat skeleton): dimension definitions, distance relativity. B (sorry): singlet/product CHSH, local-unitary invariance, Lemma 0 reduction, Lemma 3 bond-dimension bound (chi >= e^S). C (axiom): Reeh-Schlieder, cluster, area law, MPS, no-signaling, harvesting, Tomita-Takesaki. D (axiom, labelled conjecture): ontological duality, covariance, emergent metric, and Conjecture 4 (the former Corollary 4, relabelled because it is conditional on Postulate 1).
 
 - A class: self-contained Lean-core proofs (nat / definitional skeleton), machine-checked.
 - B class: `sorry` placeholders with explicit gap notes; not machine-proved.
