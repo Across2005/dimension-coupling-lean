@@ -47,6 +47,34 @@ No declaration in this repository is a consequence of those results, and none of
 - Family 260, "Spacetime Penrose inequalities" (Lean-formalized): sharp enclosing-area and ADM-mass inequalities for asymptotically flat and AdS initial data. These constrain geometric quantities that this repository reaches only through the area law and the emergent-metric postulate; they establish neither the one-dimensional coupling claim nor Conjecture 1, and are not used as inputs here.
 - Family 390, "Failure of weak and strong cosmic censorship in vacuum" (2026-12-30, Lean-formalized): the no-go for vacuum infinite-distance entanglement rests on Reeh-Schlieder, cluster decomposition and the area law, not on the hiding of singularities or on global hyperbolicity, so no declaration in this repository is affected.
 
+## Citation and identifier
+
+The paper of this repository is deposited on aiXiv. The links below are the ones aiXiv itself provides for that record.
+
+- Paper page (aiXiv): https://aixiv.online/abs/2701.00008
+- PDF of the deposited version: https://aixiv.online/pdf/2701.00008v2
+- LaTeX source of the deposited version: https://aixiv.online/src/2701.00008v2
+- BibTeX: https://aixiv.online/bibtex/2701.00008
+- Deposited version: v2; content hash of the deposited LaTeX source: `sha256:1d44532ef1a44cce647f9effce27b18cdb213b73d84b4dfa387659138cf25c60`
+- Primary category: gr-qc
+
+aiXiv does not expose a DOI field for this record at the time of writing, so the identifier of the deposit is its aiXiv number; the links above are the canonical ones, and the version hash is the immutable evidence of the deposited bytes.
+
+```bibtex
+@misc{zheng2027aixiv270100008,
+  title         = {N-Dimensional Spacetime as One-Dimensional Coupling: Distance-Independence of Entanglement and a No-Go for Vacuum Infinite-Distance Entanglement},
+  author        = {Yue Zheng},
+  year          = {2027},
+  eprint        = {2701.00008},
+  archivePrefix = {aiXiv},
+  primaryClass  = {gr-qc},
+  url           = {https://aixiv.online/abs/2701.00008},
+  note          = {aiXiv:2701.00008v2, sha256:1d44532ef1a44cce…. Code: https://github.com/Across2005/dimension-coupling-lean}
+}
+```
+
+The repository code and the deposited paper are kept in step: the scripts in `verify/` are the ones quoted in the paper, and the Lean file carries the same three-way classification (machine-checked, explicitly labelled placeholder, cited input).
+
 ## Build
 
 Toolchain: Lean 4.36.0 (see `lean-toolchain`). No Mathlib required for the skeleton.
