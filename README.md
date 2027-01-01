@@ -53,10 +53,10 @@ No declaration in this repository is a consequence of those results, and none of
 The paper of this repository is deposited on aiXiv. The links below are the ones aiXiv itself provides for that record.
 
 - Paper page (aiXiv): https://aixiv.online/abs/2701.00008
-- PDF of the deposited version: https://aixiv.online/pdf/2701.00008v2
-- LaTeX source of the deposited version: https://aixiv.online/src/2701.00008v2
+- PDF of the deposited version: https://aixiv.online/pdf/2701.00008v3
+- LaTeX source of the deposited version: https://aixiv.online/src/2701.00008v3
 - BibTeX: https://aixiv.online/bibtex/2701.00008
-- Deposited version: v2; content hash of the deposited LaTeX source: `sha256:1d44532ef1a44cce647f9effce27b18cdb213b73d84b4dfa387659138cf25c60`
+- Deposited version: v3; content hash of the deposited LaTeX source: `sha256:bf8c29652ec84157c0473562c77fec62eb03a7b65b2fa61304dc9c1bf3a2f3e2`
 - Primary category: gr-qc
 
 aiXiv does not expose a DOI field for this record at the time of writing, so the identifier of the deposit is its aiXiv number; the links above are the canonical ones, and the version hash is the immutable evidence of the deposited bytes.
@@ -70,7 +70,7 @@ aiXiv does not expose a DOI field for this record at the time of writing, so the
   archivePrefix = {aiXiv},
   primaryClass  = {gr-qc},
   url           = {https://aixiv.online/abs/2701.00008},
-  note          = {aiXiv:2701.00008v2, sha256:1d44532ef1a44cce…. Code: https://github.com/Across2005/dimension-coupling-lean}
+  note          = {aiXiv:2701.00008v3, sha256:bf8c29652ec84157…. Code: https://github.com/Across2005/dimension-coupling-lean}
 }
 ```
 
