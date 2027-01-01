@@ -18,13 +18,13 @@ A (machine-proved nat skeleton): dimension definitions, distance relativity. B (
 
 ## Relation to OpenAI's openai/math releases (checked 2027-01-01)
 
-OpenAI maintains a public collection of mathematical manuscripts and Lean formalizations produced by an unnamed internal model (the `openai/math` repository; families are listed in its `CONTENTS.md`, releases in `history.md`). OpenAI states that these are raw research data rather than polished papers, does not submit them to journals, and notes that some unformalized results may contain issues; one family was withdrawn in full on 2026-10-07 after a sign error and 14 further manuscripts were revised. Everything quoted below is therefore cited as an unrefereed preprint with its formalization status stated explicitly.
+OpenAI maintains a public collection of mathematical manuscripts and Lean formalizations produced by an unnamed internal model (the `openai/math` repository; families are listed in its `CONTENTS.md`, releases in `history.md`). OpenAI states that these are raw research data rather than polished papers and notes that some unformalized results may contain issues; press coverage of the 26 October 2026 company statement reports that OpenAI is not submitting these results to a journal. In the release log, three manuscripts were withdrawn on 2026-10-07 after a sign error and 14 other manuscripts were revised. Everything quoted below is therefore cited as an unrefereed preprint with its formalization status stated explicitly.
 
 No declaration in this repository is a consequence of those results, and none of them is imported here as a proof.
 
 ### Items checked against this repository
 
-- Family 265, "Area laws and tensor networks for two-dimensional gapped systems" (2026-09-24): an area law and a PEPS bond-dimension bound, without a listed Lean formalization (`lean/docs/265.md` is absent), so `axiom area_law` remains class C.
+- Family 265, "Area laws and tensor networks for two-dimensional gapped systems" (2026-09-24): an area law and a PEPS bond-dimension bound, with, as of 2027-01-01, no Lean formalization listed in OpenAI's `lean/docs` catalogue (no `265.md`), so `axiom area_law` remains class C.
 - Family 260, "Spacetime Penrose inequalities" (Lean-formalized): sharp enclosing-area and ADM-mass inequalities for asymptotically flat and AdS initial data. These constrain geometric quantities that this file reaches only through the area law and the emergent-metric hypothesis; they establish neither the one-dimensional coupling claim nor Conjecture 4, and are not used as inputs here.
 - Family 390, "Failure of weak and strong cosmic censorship in vacuum" (2026-12-30, Lean-formalized): the no-go for vacuum infinite-distance entanglement in the manuscript rests on Reeh-Schlieder, cluster decomposition and the area law, not on the hiding of singularities or on global hyperbolicity, so no declaration in this file is affected. Conjecture 4 remains a labelled conjecture conditional on Postulate 1, as recorded above.
 
