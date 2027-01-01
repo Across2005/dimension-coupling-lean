@@ -1,0 +1,13 @@
+== singlet CHSH (numerical) ==
+   S(singlet) = -2.828427124746   (2 sqrt 2 = 2.828427124746)
+== product state CHSH (numerical) ==
+   S(product) = 1.414213562373   (bound 2)
+== symbolic check of the singlet value ==
+   S(singlet) = -2*sqrt(2)
+== invariance under local unitaries with co-transformed settings ==
+   trial 0: S = -2.828427124746  (unchanged: True)
+   trial 1: S = -2.828427124746  (unchanged: True)
+   trial 2: S = -2.828427124746  (unchanged: True)
+   trial 3: S = -2.828427124746  (unchanged: True)
+   trial 4: S = -2.828427124746  (unchanged: True)
+SELF-CONSISTENT exit0
