@@ -1,6 +1,6 @@
 -- Coupling.lean — Lean formalization skeleton for the paper:
 -- "N-Dimensional Spacetime as One-Dimensional Coupling: Distance-Independence of Entanglement and a No-Go for Vacuum Infinite-Distance Entanglement"
--- Class disclosure: A (machine-proved nat skeleton): dimension definitions, distance relativity. B (sorry): singlet/product CHSH, local-unitary invariance, Lemma 0 reduction, Lemma 3 bond-dimension bound. C (axiom): Reeh-Schlieder, cluster, area law, MPS, no-signaling, harvesting, connectivity, Tomita-Takesaki. D (axiom, labelled conjecture): ontological duality, covariance, emergent metric.
+-- Class disclosure: A (machine-proved nat skeleton): dimension definitions, distance relativity. B (sorry): singlet/product CHSH, local-unitary invariance, Lemma 0 reduction, Lemma 3 bond-dimension bound. C (axiom): Reeh-Schlieder, cluster, area law, MPS, no-signaling, harvesting, Tomita-Takesaki. D (axiom, labelled conjecture): ontological duality, covariance, emergent metric, Conjecture 4 (former Corollary 4, conditional on Postulate 1).
 -- A = machine-proved (Lean core, nat skeleton); B = sorry with gap notes (NOT proved); C/D = axiom (NOT proved).
 -- Compiled with lean-4.36.0. Updated 2027-01-01 (v16/v17 lemmas). Manuscript text is NOT included in this repository.
 def dim (n : Nat) : Nat := n
@@ -23,7 +23,6 @@ axiom area_law : True -- Ryu-Takayanagi PRL96,181602; S<=A/4G.
 axiom mps_representation : True -- Swingle 1209.3304; 1-D chain representation.
 axiom no_signaling : True -- local operations, causal wedge.
 axiom harvesting_bound : True -- spacelike detector entanglement extraction bounded.
-axiom spacetime_connectivity : True -- Corollary 4, conditional on ER=EPR/emergent metric (Postulate 1); complements vacuum no-go.
 axiom tomita_takesaki : True -- Takesaki II (2003); modular flow sigma_t=Ad(Delta^{it}).
 axiom composite_modular : True -- product state factorizes; entangled does not (Takesaki).
 axiom ontological_duality : True -- Conjecture 1 (coupling) N-D=1-D.
@@ -33,4 +32,4 @@ axiom emergent_metric : True -- It-from-Qubit/ER=EPR/RT.
 -- v14/v16 update (2027-01-01): self-contained Lemma 0 / Lemma 3; Corollary 4 relabelled Conjecture 4 (conditional).
 theorem lemma0_reduction : True := by sorry -- gap: tensor product of n one-dimensional factors has dimension 1 (multiplicativity); any pure state admits a one-dimensional MPS with bond dimension = Schmidt rank (Lemma 0).
 theorem lemma3_bond : True := by sorry -- gap: chi >= e^S from Schmidt rank <= chi; area law gives exponential in boundary area (Lemma 3).
-axiom conjecture4_connectivity : True -- v14: former Corollary 4 relabelled Conjecture 4, conditional on Postulate 1 (emergent metric / ER=EPR); NOT proved.
+axiom conjecture4_connectivity : True -- Conjecture 4 (former Corollary 4), conditional on Postulate 1 (emergent metric / ER=EPR); complements the vacuum no-go; NOT proved.
