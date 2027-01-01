@@ -1,0 +1,15 @@
+== two-dimensional free-fermion lattice, 12x12, half filling ==
+   side s | sites m |    S(A) |     exp(S) | boundary 4s
+    2 |   4 |  1.6500 |      5.21 |  8
+    4 |  16 |  3.9581 |     52.36 | 16
+    6 |  36 |  6.4364 |    624.13 | 24
+    8 |  64 |  8.4758 |   4797.25 | 32
+   10 | 100 |  8.9427 |   7651.52 | 40
+   exp(S) increases with the boundary length over s = 2,4,6,8: True
+
+== one-dimensional chain, L = 12, half filling (contrast) ==
+   m= 2 | S= 0.5199 | exp(S)=    1.68
+   m= 4 | S= 0.6283 | exp(S)=    1.87
+   m= 6 | S= 0.6560 | exp(S)=    1.93
+   exp(S) is essentially constant in one dimension: the 1D chain is not a witness for growth
+SELF-CONSISTENT exit0
